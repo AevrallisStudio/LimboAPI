@@ -31,6 +31,7 @@ import net.elytrium.limboapi.protocol.packets.s2c.ChangeGameStatePacket;
 import net.elytrium.limboapi.protocol.packets.s2c.ChunkDataPacket;
 import net.elytrium.limboapi.protocol.packets.s2c.ChunkUnloadPacket;
 import net.elytrium.limboapi.protocol.packets.s2c.DefaultSpawnPositionPacket;
+import net.elytrium.limboapi.protocol.packets.s2c.DustParticlePacket;
 import net.elytrium.limboapi.protocol.packets.s2c.MapDataPacket;
 import net.elytrium.limboapi.protocol.packets.s2c.PlayerAbilitiesPacket;
 import net.elytrium.limboapi.protocol.packets.s2c.PositionRotationPacket;
@@ -114,6 +115,12 @@ public class PacketFactoryImpl implements PacketFactory {
   @Override
   public Object createTimeUpdatePacket(long worldAge, long timeOfDay) {
     return new TimeUpdatePacket(worldAge, timeOfDay);
+  }
+
+  @Override
+  public Object createDustParticlePacket(double x, double y, double z,
+                                         int red, int green, int blue, float scale) {
+    return new DustParticlePacket(x, y, z, red, green, blue, scale);
   }
 
   @Override

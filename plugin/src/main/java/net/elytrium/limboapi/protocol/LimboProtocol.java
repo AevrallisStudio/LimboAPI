@@ -49,6 +49,7 @@ import net.elytrium.limboapi.protocol.packets.s2c.ChangeGameStatePacket;
 import net.elytrium.limboapi.protocol.packets.s2c.ChunkDataPacket;
 import net.elytrium.limboapi.protocol.packets.s2c.ChunkUnloadPacket;
 import net.elytrium.limboapi.protocol.packets.s2c.DefaultSpawnPositionPacket;
+import net.elytrium.limboapi.protocol.packets.s2c.DustParticlePacket;
 import net.elytrium.limboapi.protocol.packets.s2c.MapDataPacket;
 import net.elytrium.limboapi.protocol.packets.s2c.PlayerAbilitiesPacket;
 import net.elytrium.limboapi.protocol.packets.s2c.PositionRotationPacket;
@@ -407,6 +408,16 @@ public class LimboProtocol {
         createMapping(0x71, ProtocolVersion.MINECRAFT_26_1, true),
         createMapping(0x73, ProtocolVersion.MINECRAFT_26_3, true),
         createMapping(0x74, ProtocolVersion.MINECRAFT_26_4, true)
+    );
+    register(LIMBO_STATE_REGISTRY, PacketDirection.CLIENTBOUND,
+        DustParticlePacket.class, DustParticlePacket::new,
+        createMapping(0x29, ProtocolVersion.MINECRAFT_1_21, true),
+        createMapping(0x2A, ProtocolVersion.MINECRAFT_1_21_2, true),
+        createMapping(0x29, ProtocolVersion.MINECRAFT_1_21_5, true),
+        createMapping(0x2E, ProtocolVersion.MINECRAFT_1_21_9, true),
+        createMapping(0x2F, ProtocolVersion.MINECRAFT_26_1, true),
+        createMapping(0x30, ProtocolVersion.MINECRAFT_26_3, true),
+        createMapping(0x30, ProtocolVersion.MINECRAFT_26_4, true)
     );
     register(LIMBO_STATE_REGISTRY, PacketDirection.CLIENTBOUND,
         UpdateViewPositionPacket.class, UpdateViewPositionPacket::new, // ViewCentre, ChunkRenderDistanceCenter

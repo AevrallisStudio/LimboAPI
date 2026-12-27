@@ -57,6 +57,23 @@ public interface PacketFactory {
 
   Object createTimeUpdatePacket(long worldAge, long timeOfDay);
 
+  /**
+   * Creates an always-visible DUST particle packet for the specified RGB color.
+   *
+   * @param x particle X coordinate
+   * @param y particle Y coordinate
+   * @param z particle Z coordinate
+   * @param red red channel in the range 0-255
+   * @param green green channel in the range 0-255
+   * @param blue blue channel in the range 0-255
+   * @param scale particle size in the range 0.01-4.0
+   * @return a protocol-aware clientbound particle packet
+   */
+  default Object createDustParticlePacket(double x, double y, double z,
+                                          int red, int green, int blue, float scale) {
+    throw new UnsupportedOperationException("DUST particle packets are not available in this LimboAPI build.");
+  }
+
   Object createUpdateViewPositionPacket(int posX, int posZ);
 
   Object createUpdateTagsPacket(WorldVersion version);
