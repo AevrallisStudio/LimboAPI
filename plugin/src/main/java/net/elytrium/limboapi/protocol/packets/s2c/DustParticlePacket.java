@@ -84,7 +84,7 @@ public final class DustParticlePacket implements MinecraftPacket {
 
   private void encodeModern(ByteBuf buf, ProtocolVersion protocolVersion) {
     // 26.3+ serializes particle options before the packet's visibility and position fields.
-    writeDustOptions(buf, protocolVersion);
+    this.writeDustOptions(buf, protocolVersion);
     buf.writeBoolean(true); // override particle limiter
     buf.writeBoolean(true); // always visible
     this.writePosition(buf);
