@@ -24,6 +24,7 @@ tasks.matching { it.name.startsWith("checkstyle") || it.name.startsWith("spotbug
 dependencies {
     compileOnly(files(rootProject.file("libs/velocity-4.4.1-1.jar")))
     compileOnly(libs.tool.jetbrains.annotations)
+    compileOnly(libs.tool.spotbugs.annotations)
 }
 
 publishing {
