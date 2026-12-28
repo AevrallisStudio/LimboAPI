@@ -25,14 +25,6 @@ if (!velocityJar.isFile()) {
   )
 }
 
-sourceSets {
-  main {
-    java {
-      srcDir(rootProject.file("vendor/fastprepare-api-1.1.0/src/main/java"))
-    }
-  }
-}
-
 dependencies() {
   implementation(project(":api"))
   implementation(project(":vendor-fastprepare"))
