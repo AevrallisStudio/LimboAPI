@@ -35,6 +35,7 @@ dependencies() {
   implementation(libs.minecraft.bstats.velocity)
 
   compileOnly(libs.tool.spotbugs.annotations)
+  compileOnly(libs.tool.checker.qual)
 }
 
 shadowJar() {
