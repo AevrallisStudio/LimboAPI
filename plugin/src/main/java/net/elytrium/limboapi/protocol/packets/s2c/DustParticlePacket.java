@@ -26,9 +26,9 @@ import io.netty.buffer.ByteBuf;
 /** Sends one deterministic, colored DUST particle. */
 public final class DustParticlePacket implements MinecraftPacket {
 
-  private final double xCoordinate;
-  private final double yCoordinate;
-  private final double zCoordinate;
+  private final double positionX;
+  private final double positionY;
+  private final double positionZ;
   private final int color;
   private final float red;
   private final float green;
@@ -47,9 +47,9 @@ public final class DustParticlePacket implements MinecraftPacket {
       throw new IllegalArgumentException("DUST particle scale must be between 0.01 and 4.0.");
     }
 
-    this.xCoordinate = x;
-    this.yCoordinate = y;
-    this.zCoordinate = z;
+    this.positionX = x;
+    this.positionY = y;
+    this.positionZ = z;
     this.color = (red << 16) | (green << 8) | blue;
     this.red = red / 255.0F;
     this.green = green / 255.0F;
@@ -94,9 +94,9 @@ public final class DustParticlePacket implements MinecraftPacket {
   }
 
   private void writePosition(ByteBuf buf) {
-    buf.writeDouble(this.xCoordinate);
-    buf.writeDouble(this.yCoordinate);
-    buf.writeDouble(this.zCoordinate);
+    buf.writeDouble(this.positionX);
+    buf.writeDouble(this.positionY);
+    buf.writeDouble(this.positionZ);
   }
 
   private static void writeLegacySpread(ByteBuf buf) {
@@ -145,9 +145,9 @@ public final class DustParticlePacket implements MinecraftPacket {
   @Override
   public String toString() {
     return "DustParticlePacket{"
-        + "x=" + this.xCoordinate
-        + ", y=" + this.yCoordinate
-        + ", z=" + this.zCoordinate
+        + "x=" + this.positionX
+        + ", y=" + this.positionY
+        + ", z=" + this.positionZ
         + ", color=" + this.color
         + ", scale=" + this.scale
         + '}';
