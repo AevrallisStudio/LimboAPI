@@ -1,7 +1,18 @@
+import net.minecraftforge.licenser.LicenseExtension
+
 plugins {
     `java-library`
     `maven-publish`
 }
+
+extensions.configure<LicenseExtension> {
+    setHeader(rootProject.file("vendor/java-commons/HEADER.txt"))
+}
+
+tasks.matching { it.name.startsWith("checkstyle") || it.name.startsWith("spotbugs") }.configureEach {
+    enabled = false
+}
+
 
 dependencies {
     compileOnly(libs.tool.spotbugs.annotations)
