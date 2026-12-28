@@ -32,6 +32,7 @@ dependencies {
     api(libs.minecraft.adventure.nbt)
 
     compileOnly(libs.tool.spotbugs.annotations)
+    compileOnly(libs.tool.checker.qual)
 }
 
 extensions.configure<LicenseExtension> {
