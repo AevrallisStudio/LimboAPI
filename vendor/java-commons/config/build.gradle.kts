@@ -1,15 +1,16 @@
 import net.minecraftforge.licenser.LicenseExtension
 
+plugins {
+    `java-library`
+    `maven-publish`
+}
+
 sourceSets {
     main {
         java.srcDir(rootProject.file("vendor/elytrium-java-commons-1.2.3/config/src/main/java"))
     }
 }
 
-plugins {
-    `java-library`
-    `maven-publish`
-}
 
 extensions.configure<LicenseExtension> {
     setHeader(rootProject.file("vendor/java-commons/HEADER.txt"))
