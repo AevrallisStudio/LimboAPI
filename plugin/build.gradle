@@ -17,23 +17,28 @@ compileJava() {
   getOptions().setEncoding("UTF-8")
 }
 
+def velocityJar = rootProject.file("libs/velocity-4.4.1-1.jar")
+if (!velocityJar.isFile()) {
+  throw new GradleException(
+      "Missing local Velocity dependency: ${velocityJar.absolutePath}. " +
+      "Copy the official velocity-4.4.1-1.jar into the root libs directory."
+  )
+}
+
+sourceSets {
+  main {
+    java {
+      srcDir(rootProject.file("vendor/fastprepare-api-1.1.0/src/main/java"))
+    }
+  }
+}
+
 dependencies() {
   implementation(project(":api"))
-  implementation(libs.elytrium.commons.config)
-  implementation(libs.elytrium.commons.utils)
-  implementation(libs.elytrium.commons.velocity)
-  implementation(libs.elytrium.commons.kyori)
+  implementation(project(":vendor-fastprepare"))
 
-  implementation(libs.elytrium.fastprepare)
-  compileOnly(libs.minecraft.velocity.api)
-  annotationProcessor(libs.minecraft.velocity.api)
-  compileOnly(libs.minecraft.velocity.proxy) // From Elytrium Repo.
-  compileOnly(libs.minecraft.velocity.native)
-
-  // Needs for some velocity methods.
-  compileOnly(libs.tool.netty.codec)
-  compileOnly(libs.tool.netty.handler)
-  compileOnly(libs.tool.fastutil)
+  compileOnly(files(velocityJar))
+  annotationProcessor(files(velocityJar))
 
   implementation(libs.minecraft.bstats.velocity)
 

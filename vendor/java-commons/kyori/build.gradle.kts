@@ -1,0 +1,23 @@
+plugins {
+    `java-library`
+    `maven-publish`
+}
+
+dependencies {
+    compileOnly(files(rootProject.file("libs/velocity-4.4.1-1.jar")))
+    compileOnly(libs.tool.jetbrains.annotations)
+}
+
+publishing {
+    publications {
+        create<MavenPublication>("mavenJava") {
+            from(components["java"])
+        }
+    }
+}
+
+tasks.withType<Jar>().configureEach {
+    from(rootProject.file("vendor/LICENSE-AGPL-3.0.txt")) {
+        into("META-INF/licenses")
+    }
+}

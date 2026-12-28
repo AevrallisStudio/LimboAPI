@@ -14,12 +14,21 @@ tasks.withType<JavaCompile> {
     options.encoding = "UTF-8"
 }
 
+val velocityJar = rootProject.file("libs/velocity-4.4.1-1.jar")
+if (!velocityJar.isFile) {
+    throw GradleException(
+        "Missing local Velocity dependency: ${velocityJar.absolutePath}. " +
+            "Copy the official velocity-4.4.1-1.jar into the root libs directory."
+    )
+}
+
 dependencies {
-    compileOnly(libs.minecraft.velocity.api)
-    api(libs.elytrium.commons.config)
-    api(libs.elytrium.commons.utils)
-    api(libs.elytrium.commons.velocity)
-    api(libs.elytrium.commons.kyori)
+    compileOnly(files(velocityJar))
+
+    api(project(":vendor-commons-config"))
+    api(project(":vendor-commons-utils"))
+    api(project(":vendor-commons-velocity"))
+    api(project(":vendor-commons-kyori"))
     api(libs.minecraft.adventure.nbt)
 
     compileOnly(libs.tool.spotbugs.annotations)
@@ -50,23 +59,21 @@ val javadocJar by tasks.registering(Jar::class) {
 }
 
 publishing {
-    repositories {
-        maven {
-            credentials {
-                username = System.getenv("ELYTRIUM_MAVEN_USERNAME")
-                password = System.getenv("ELYTRIUM_MAVEN_PASSWORD")
-            }
-            name = "elytrium-repo"
-            url = uri("https://maven.elytrium.net/repo/")
-        }
-    }
-
     publications.create<MavenPublication>("publication") {
         from(components["java"])
 
         artifact(javadocJar)
         artifact(sourcesJar)
     }
+}
+
+tasks.named("publishToMavenLocal") {
+    dependsOn(
+        ":vendor-commons-config:publishToMavenLocal",
+        ":vendor-commons-utils:publishToMavenLocal",
+        ":vendor-commons-velocity:publishToMavenLocal",
+        ":vendor-commons-kyori:publishToMavenLocal"
+    )
 }
 
 artifacts {
