@@ -125,9 +125,9 @@ import org.slf4j.Logger;
     name = "LimboAPI",
     version = BuildConstants.LIMBO_VERSION,
     description = "Velocity plugin for making virtual servers.",
-    url = "https://elytrium.net/",
+    url = "https://github.com/AevrallisStudio/LimboAPI",
     authors = {
-        "Elytrium (https://elytrium.net/)",
+        "AevrallisStudio",
     }
 )
 public class LimboAPI implements LimboFactory {
