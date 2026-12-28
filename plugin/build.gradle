@@ -306,7 +306,21 @@ File generateData(MinecraftVersion version) {
     File java = new File(System.getProperty("java.home"), "bin/java")
     commandLine = ["bash", "-c", String.format(command, java)]
   }
-  commandLine.execute([], parent).waitFor()
+  File generatorLog = new File(parent, "data-generator.log")
+  Process generatorProcess = new ProcessBuilder(commandLine)
+      .directory(parent)
+      .redirectErrorStream(true)
+      .redirectOutput(ProcessBuilder.Redirect.to(generatorLog))
+      .start()
+
+  int exitCode = generatorProcess.waitFor()
+  if (exitCode != 0) {
+    throw new GradleException(
+        "Minecraft data generation failed for ${version.getVersionName()} (exit code ${exitCode}). " +
+        "See ${generatorLog.absolutePath}"
+    )
+  }
+  generatorLog.delete()
 
   // Remove/compact files, reduces disk usage from ~2.9gb to ~92mb (or ~9.5mb on a compressed filesystem)
   jarFile.delete()
