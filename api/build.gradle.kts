@@ -82,16 +82,8 @@ artifacts {
     archives(sourcesJar)
 }
 
-@Suppress("UNCHECKED_CAST")
-val getCurrentShortRevision = rootProject.extra["getCurrentShortRevision"] as () -> String
-
-
 val versionStringProvider = provider {
-    if (version.toString().contains("-")) {
-        "${version} (git-${getCurrentShortRevision()})"
-    } else {
-        version.toString()
-    }
+    version.toString()
 }
 
 val copyTask by tasks.register<Copy>("generateTemplates") {
