@@ -26,9 +26,9 @@ import io.netty.buffer.ByteBuf;
 /** Sends one deterministic, colored DUST particle. */
 public final class DustParticlePacket implements MinecraftPacket {
 
-  private final double x;
-  private final double y;
-  private final double z;
+  private final double xCoordinate;
+  private final double yCoordinate;
+  private final double zCoordinate;
   private final int color;
   private final float red;
   private final float green;
@@ -47,9 +47,9 @@ public final class DustParticlePacket implements MinecraftPacket {
       throw new IllegalArgumentException("DUST particle scale must be between 0.01 and 4.0.");
     }
 
-    this.x = x;
-    this.y = y;
-    this.z = z;
+    this.xCoordinate = x;
+    this.yCoordinate = y;
+    this.zCoordinate = z;
     this.color = (red << 16) | (green << 8) | blue;
     this.red = red / 255.0F;
     this.green = green / 255.0F;
@@ -69,17 +69,17 @@ public final class DustParticlePacket implements MinecraftPacket {
   @Override
   public void encode(ByteBuf buf, ProtocolUtils.Direction direction, ProtocolVersion protocolVersion) {
     if (protocolVersion.noLessThan(ProtocolVersion.MINECRAFT_26_3)) {
-      encodeModern(buf, protocolVersion);
+      this.encodeModern(buf, protocolVersion);
       return;
     }
 
     // 1.21.x and 26.1-26.2 use the legacy Level Particles layout.
     buf.writeBoolean(false); // long distance
     buf.writeBoolean(true);  // always visible
-    writePosition(buf);
+    this.writePosition(buf);
     writeLegacySpread(buf);
     buf.writeInt(1); // particle count
-    writeDustOptions(buf, protocolVersion);
+    this.writeDustOptions(buf, protocolVersion);
   }
 
   private void encodeModern(ByteBuf buf, ProtocolVersion protocolVersion) {
@@ -87,16 +87,16 @@ public final class DustParticlePacket implements MinecraftPacket {
     writeDustOptions(buf, protocolVersion);
     buf.writeBoolean(true); // override particle limiter
     buf.writeBoolean(true); // always visible
-    writePosition(buf);
+    this.writePosition(buf);
     writeModernSpread(buf);
     ProtocolUtils.writeVarInt(buf, 1); // particle count
     ProtocolUtils.writeVarInt(buf, 0); // Default randomization
   }
 
   private void writePosition(ByteBuf buf) {
-    buf.writeDouble(this.x);
-    buf.writeDouble(this.y);
-    buf.writeDouble(this.z);
+    buf.writeDouble(this.xCoordinate);
+    buf.writeDouble(this.yCoordinate);
+    buf.writeDouble(this.zCoordinate);
   }
 
   private static void writeLegacySpread(ByteBuf buf) {
@@ -144,12 +144,12 @@ public final class DustParticlePacket implements MinecraftPacket {
 
   @Override
   public String toString() {
-    return "DustParticlePacket{" +
-        "x=" + this.x +
-        ", y=" + this.y +
-        ", z=" + this.z +
-        ", color=" + this.color +
-        ", scale=" + this.scale +
-        '}';
+    return "DustParticlePacket{"
+        + "x=" + this.xCoordinate
+        + ", y=" + this.yCoordinate
+        + ", z=" + this.zCoordinate
+        + ", color=" + this.color
+        + ", scale=" + this.scale
+        + '}';
   }
 }
