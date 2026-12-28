@@ -1,5 +1,11 @@
 import net.minecraftforge.licenser.LicenseExtension
 
+sourceSets {
+    main {
+        java.srcDir(rootProject.file("vendor/elytrium-java-commons-1.2.3/utils/src/main/java"))
+    }
+}
+
 plugins {
     `java-library`
     `maven-publish`
